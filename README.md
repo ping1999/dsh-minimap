@@ -39,6 +39,8 @@ dsh plugin --profile web add github:ping1999/dsh-minimap
 pnpm dsh web
 ```
 
+兼容性：已验证 dsh `0.1.5-rc.2` + dsh-better-sidebar `0.19.1`（含 0.19 起文件编辑器迁入 DSH 原生右侧栏的 DOM 变化）；向下兼容 dsh `0.1.5-rc.1` / dsh-better-sidebar `0.19.0`。
+
 ### 使用
 
 打开任意会话，在右侧 Files 侧栏打开一个文本文件，编辑器右缘即出现缩略图：
@@ -87,6 +89,8 @@ dsh plugin --profile web add github:ping1999/dsh-minimap
 ```sh
 pnpm dsh web
 ```
+
+Compatibility: verified with dsh `0.1.5-rc.2` + dsh-better-sidebar `0.19.1` (including the 0.19 change that moved the file editor into DSH's native right sidebar); remains compatible down to dsh `0.1.5-rc.1` / dsh-better-sidebar `0.19.0`.
 
 ### Usage
 

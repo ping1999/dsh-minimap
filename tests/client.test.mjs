@@ -684,6 +684,17 @@ test('collectLineSegments merges adjacent same-color runs', () => {
   ])
 })
 
+test('editor discovery matches both sidebar hosts (workbench + native right sidebar)', () => {
+  const env = makeFakeEnv()
+  const { CONFIG } = loadBundle(env)._internals
+  // dsh-better-sidebar ≥0.19 mounts file editors into dsh's native right
+  // sidebar under [data-dsh-native-tab-host]; the self-drawn bottom workbench
+  // keeps [data-dsh-better-sidebar]. Dropping either half silently disables
+  // the minimap there.
+  assert.match(CONFIG.editorSelector, /\[data-dsh-better-sidebar\] \.cm-editor/)
+  assert.match(CONFIG.editorSelector, /\[data-dsh-native-tab-host\] \.cm-editor/)
+})
+
 // The manager's style injection goes through document.getElementById +
 // head.appendChild against the fake; patch a registry-aware createElement so
 // <style> elements land in the styles list (mirrors browser behavior).

@@ -59,7 +59,7 @@ canvas 按 devicePixelRatio 渲染；只绘制可视窗口内的行（`visibleLi
 
 ### 叠加纯净性与生命周期
 
-不注册/替换 sidebar 的任何组件：`MutationObserver` 监听 `[data-dsh-better-sidebar] .cm-editor` 的挂载，每个编辑器实例在其容器右缘绝对定位一个 canvas 并施加预留 padding。sidebar 未安装或 DOM 结构变化时静默不渲染、不产生副作用。编辑器卸载/标签页关闭/插件卸载时 canvas、padding 与样式表完全移除。多编辑器/多标签页各自独立实例。
+不注册/替换 sidebar 的任何组件：`MutationObserver` 监听 `.cm-editor` 在两个宿主下的挂载——`[data-dsh-better-sidebar]`（sidebar ≤0.18 的自建面板）与 `[data-dsh-native-tab-host]`（sidebar ≥0.19 起把文件编辑器渲染进 DSH 原生右侧栏后的 DOM 宿主，见 sidebar `src/client/native/tab-adapter.tsx`），两个 host 都写进 `CONFIG.editorSelector`。每个编辑器实例在其容器右缘绝对定位一个 canvas 并施加预留 padding。sidebar 未安装或 DOM 结构变化时静默不渲染、不产生副作用。编辑器卸载/标签页关闭/插件卸载时 canvas、padding 与样式表完全移除。多编辑器/多标签页各自独立实例。
 
 ## 测试
 
